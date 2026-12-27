@@ -7,15 +7,6 @@ const GITHUB_USER = 'kamalraj2772';
 // Repositories to leave out of the "On GitHub" list.
 const HIDE = ['Antropi', 'kamalraj2772.github.io', 'kamalraj2772'];
 
-// Put the file in assets/photos/, then set ready to true.
-// Until then the slot shows only when you preview the site on your own computer.
-const PHOTOS = [
-  { place: 'rover',    file: 'rover-irc2026.jpg', ready: false, caption: 'The rover at IRC 2026', alt: 'QBOTIX six-wheel rover at the International Rover Challenge 2026' },
-  { place: 'rover',    file: 'rover-team.jpg',    ready: false, caption: 'Team QBOTIX',           alt: 'The QBOTIX rover team' },
-  { place: 'robocon',  file: 'robocon-robot.jpg', ready: false, caption: 'The Robocon basketball robot', alt: 'Autonomous basketball shooting robot' },
-  { place: 'portrait', file: 'portrait.jpg',      ready: false, caption: '', alt: 'Kamal Raj M' },
-];
-
 // Used where a repository has no description on GitHub.
 const ABOUT = {
   'SIH-26126': 'GPS-denied rover navigation in Isaac Sim, with Nav2, an EKF and a GeoTIFF terrain map.',
@@ -104,27 +95,6 @@ const SAVED = [
   else if (matchMedia('(prefers-reduced-motion:reduce)').matches) pos = 1;
   show(); label();
   if (!(at >= 0) && pos < 1) start();
-}
-
-/* ---------- Photos ---------- */
-{
-  const local = ['localhost', '127.0.0.1', ''].includes(location.hostname) && !new URLSearchParams(location.search).has('public');
-  for (const p of PHOTOS) {
-    const box = document.querySelector(`[data-photos="${p.place}"]`);
-    if (!box || (!p.ready && !local)) continue;
-    const fig = document.createElement('figure');
-    if (p.ready) {
-      const img = new Image(); img.src = 'assets/photos/' + p.file; img.alt = p.alt; img.loading = 'lazy'; fig.append(img);
-      if (p.caption) { const c = document.createElement('figcaption'); c.textContent = p.caption; fig.append(c); }
-    } else {
-      fig.className = 'slot';
-      const b = document.createElement('b'), s = document.createElement('span');
-      b.textContent = 'Photo: ' + p.alt; s.textContent = p.file + ' (only you see this slot)'; fig.append(b, s);
-    }
-    let shots = box.querySelector('.shots');
-    if (!shots) { shots = document.createElement('div'); shots.className = 'shots'; box.prepend(shots); }
-    shots.append(fig);
-  }
 }
 
 /* ---------- Play the AGV clip only while it is on screen ---------- */

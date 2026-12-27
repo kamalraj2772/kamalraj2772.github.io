@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamal Raj M | Robotics software engineer</title>
-<meta name="description" content="Kamal Raj M builds navigation, perception and control software for rovers and AGVs with ROS 2, Nav2, Isaac Sim and embedded controllers.">
+<meta name="description" content="Kamal Raj M builds navigation, perception, control software and firmware for rovers and AGVs with ROS 2, Nav2, Isaac Sim and embedded controllers.">
 <meta name="author" content="Kamal Raj M">
 <meta name="theme-color" content="#35103a">
 <link rel="canonical" href="https://kamalraj2772.github.io/">
@@ -34,6 +34,7 @@
 
 <main>
 <section class="hero" id="home">
+  <img class="me" src="assets/photos/portrait.webp" width="420" height="515" alt="Kamal Raj M in a QBOTIX team shirt">
   <div class="intro">
     <h1>Kamal Raj M</h1>
     <p class="lead">Robotics software engineer. I build the navigation, perception and control software that lets rovers and AGVs drive themselves.</p>
@@ -57,7 +58,7 @@
       <button id="play" type="button">Pause</button>
       <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Mission position">
     </div>
-    <p class="cap">Replay of a logged mission from Team QSLAM's Isaac Sim rover. It has no GPS: the dashed line is where it <em>believed</em> it was, the solid line is where it really was.</p>
+    <p class="cap">Replay of a logged Isaac Sim mission by Team QSLAM, which I lead. The rover has no GPS: the dashed line is where it <em>believed</em> it was, the solid line is where it really was.</p>
   </div>
 </section>
 
@@ -67,7 +68,7 @@
   <article class="case">
     <div class="txt">
       <h3>QSLAM: driving to a coordinate without GPS</h3>
-      <p class="meta">Smart India Hackathon 2026, problem SIH26126. Team QSLAM.</p>
+      <p class="meta">Smart India Hackathon 2026, problem SIH26126. Team Lead, Team QSLAM.</p>
       <p>An operator types a map coordinate. The rover gets there across slopes, through a tunnel, and around logs, drums, boulders and walking people, with no satellite positioning anywhere in the system.</p>
       <ul>
         <li>One GeoTIFF elevation file generates both the simulated terrain and the planner's map, so the two can't disagree.</li>
@@ -95,11 +96,9 @@
       <ul>
         <li>YOLOv8 finds the cone, the ZED2i depth camera places it in 3D, and Nav2 sends the rover to a point 0.5 m short of it.</li>
         <li>MPPI scores 2,000 candidate trajectories per control step to steer around obstacles.</li>
-        <li>A Teensy 4.1 runs the wheel controller, linked to the Jetson over serial.</li>
+        <li>A Teensy 4.1 on micro-ROS drives all six wheels, linked to the Jetson over serial.</li>
       </ul>
       <p class="links"><a href="https://github.com/kamalraj2772/QBOTIX-Rover">Rover stack</a> <a href="https://github.com/kamalraj2772/QBOTIX-Rover-Cone-Autonomoy">Cone autonomy</a></p>
-    </div>
-    <div class="pics" data-photos="rover">
       <ol class="flow" aria-label="How the rover gets from camera image to wheel motion">
         <li><b>ZED2i camera</b><span>Colour, depth, visual odometry</span></li>
         <li><b>YOLOv8</b><span>Finds the cone in the image</span></li>
@@ -107,6 +106,13 @@
         <li><b>Nav2 with MPPI</b><span>Plans and avoids obstacles</span></li>
         <li><b>Teensy 4.1</b><span>Drives six wheels</span></li>
       </ol>
+    </div>
+    <div class="pics">
+      <figure><img src="assets/photos/rover-arm.webp" width="1300" height="1406" loading="lazy" alt="QBOTIX rover with orange wheels, a robotic arm and a tall antenna mast"><figcaption>The rover with its robotic arm and antenna mast</figcaption></figure>
+    </div>
+    <div class="strip">
+      <figure style="--r:1.53"><img src="assets/photos/rover-field.webp" width="1200" height="782" loading="lazy" alt="The six-wheel rover with its arm extended, parked on grass"><figcaption>Six-wheel suspension, with the arm extended</figcaption></figure>
+      <figure style="--r:2.83"><img src="assets/photos/rover-team.webp" width="1600" height="565" loading="lazy" alt="The QBOTIX team in orange shirts gathered around the rover between two team banners"><figcaption>Team QBOTIX with the rover</figcaption></figure>
     </div>
     <dl class="nums">
       <div><dt>All India Rank, out of 45 teams, in our first year</dt><dd>13</dd></div>
@@ -143,14 +149,18 @@
         <li>PID yaw control aims the robot and a PWM-driven mechanism shoots.</li>
       </ul>
       <p class="links"><a href="https://github.com/kamalraj2772/micro-ROS">micro-ROS integration notes</a></p>
-    </div>
-    <div class="pics" data-photos="robocon">
       <ol class="flow" aria-label="How the robot gets from camera image to shot">
         <li><b>ZED2i stereo</b><span>Image and depth of the hoop</span></li>
         <li><b>Jetson Orin Nano</b><span>YOLOv8, angle and velocity</span></li>
         <li><b>micro-ROS</b><span>Carries both values to the ESP32</span></li>
         <li><b>ESP32</b><span>PID yaw, PWM launch</span></li>
       </ol>
+    </div>
+    <div class="pics">
+      <figure><img src="assets/photos/robocon-robots.webp" width="1200" height="1410" loading="lazy" alt="Two QBOTIX basketball robots on display stands, each holding a basketball"><figcaption>The two QBOTIX robots for Robocon 2025</figcaption></figure>
+    </div>
+    <div class="strip">
+      <figure style="--r:1"><img src="assets/photos/robocon-team.webp" width="1800" height="874" loading="lazy" alt="The QBOTIX team in purple shirts with both robots under the Robocon 2025 arch"><figcaption>Team QBOTIX and both robots at DD Robocon 2025</figcaption></figure>
     </div>
     <dl class="nums">
       <div><dt>DD Robocon 2025</dt><dd>National Qualifier</dd></div>
@@ -178,16 +188,47 @@
   </div>
 </section>
 
+<section class="band fw" id="firmware">
+  <h2>Firmware and real-time control</h2>
+  <div class="grid">
+    <article>
+      <h3>Spray-coating cobot</h3>
+      <p class="big">±5 ms</p>
+      <p class="what">spray valve timing against arm motion</p>
+      <p>Motion and spray controller for a 6-DOF cobot at iQube. It streams trajectory points at 125 Hz and holds air pressure within ±0.1 bar for an even coat.</p>
+    </article>
+    <article>
+      <h3>AGV drive</h3>
+      <p class="big">1 kHz</p>
+      <p class="what">closed-loop motor control</p>
+      <p>Low-level firmware for iQube's guided vehicle, with 100 Hz encoder odometry and a CAN-to-ROS 2 bridge that takes under 15 ms from command to motion.</p>
+    </article>
+    <article>
+      <h3>Robocon shooter</h3>
+      <p class="big">±5 cm</p>
+      <p class="what">repeatable launch distance</p>
+      <p>Two BLDC flywheels held within ±2% of target speed, PID yaw aligned to ±1.5°, and a servo feeder timed to ±10 ms.</p>
+    </article>
+    <article>
+      <h3>Rover drive</h3>
+      <p class="big">20 kHz</p>
+      <p class="what">12-bit PWM on six motors</p>
+      <p>Teensy 4.1 firmware that turns velocity commands into skid-steer wheel speeds and stops every motor if commands pause for 500 ms.</p>
+    </article>
+  </div>
+</section>
+
 <section class="band exp" id="experience">
   <h2>Experience and education</h2>
   <div class="cols">
     <ol class="time">
-      <li><span>2023 to 2026</span><div><h3>Robotics Engineer, iQube Innovation Centre</h3><p>Built an Autonomous Guided Vehicle on Nav2 with the Smac Planner, DWB Controller and Collision Monitor over a 2.5D map. Built Isaac ROS autonomy with SLAM, A* and LiDAR perception.</p></div></li>
+      <li><span>2023 to 2026</span><div><h3>Robotics Engineer, iQube Innovation Centre</h3><p>Built an Autonomous Guided Vehicle on Nav2 with the Smac Planner, DWB Controller and Collision Monitor over a 2.5D map. Built Isaac ROS autonomy with SLAM, A* and LiDAR perception. Wrote firmware for the AGV and a 6-DOF spray cobot.</p></div></li>
+      <li><span>2026</span><div><h3>Team Lead, Team QSLAM</h3><p>Leading the team's Smart India Hackathon 2026 entry on GPS-denied navigation for ground vehicles.</p></div></li>
       <li><span>2025 to 2026</span><div><h3>Team Lead, QBOTIX Rover</h3><p>Ran the team, system design and competition strategy for its first International Rover Challenge.</p></div></li>
       <li><span>2024 to 2025</span><div><h3>Embedded Member, QBOTIX Robocon</h3><p>Developed robot control systems for ABU Robocon, then tested, debugged and ran them on the competition field.</p></div></li>
       <li><span>2023 to May 2027</span><div><h3>B.E. Electrical and Electronics Engineering</h3><p>Kumaraguru College of Technology, Coimbatore. CGPA 8.11.</p></div></li>
     </ol>
-    <aside data-photos="portrait">
+    <aside>
       <h3>Awards</h3>
       <ul>
         <li><b>S N Bose Award</b> for Leadership and Technical Excellence, KCT Achievers Award</li>
@@ -197,6 +238,10 @@
       <p>Tamil (native), English (proficient), French and Hindi (elementary)</p>
     </aside>
   </div>
+  <div class="strip">
+    <figure style="--r:1.506"><img src="assets/photos/award.webp" width="1200" height="797" loading="lazy" alt="Kamal Raj M receiving a framed award on stage, with S N Bose Award on the screen behind"><figcaption>Receiving the S N Bose Award at Kumaraguru Founder's Day</figcaption></figure>
+    <figure style="--r:1.131"><img src="assets/photos/roscon.webp" width="1000" height="884" loading="lazy" alt="Kamal Raj M and three others behind large ROSCon IN letters"><figcaption>At ROSCon India 2026, Bengaluru</figcaption></figure>
+  </div>
 </section>
 
 <section class="band skills" id="skills">
@@ -204,7 +249,7 @@
   <dl>
     <div><dt>Navigation</dt><dd>ROS 2, Nav2, MPPI, DWB, Smac Planner, A*, SLAM Toolbox, Collision Monitor, EKF sensor fusion</dd></div>
     <div><dt>Perception</dt><dd>Isaac ROS, YOLOv8, ZED2i stereo depth, LiDAR, OpenCV, MediaPipe, PyTorch</dd></div>
-    <div><dt>Embedded and control</dt><dd>ESP32, Teensy 4.1, micro-ROS, PID, PWM, serial communication</dd></div>
+    <div><dt>Embedded and control</dt><dd>ESP32, Teensy 4.1, micro-ROS, CAN, UART, PID, PWM, BLDC motor control</dd></div>
     <div><dt>Simulation</dt><dd>Isaac Sim, Isaac Lab, Gazebo, MuJoCo, MATLAB</dd></div>
     <div><dt>Compute and tools</dt><dd>NVIDIA Jetson Orin Nano and AGX, Docker, Git</dd></div>
     <div><dt>Languages</dt><dd>Python, C++, Embedded C</dd></div>

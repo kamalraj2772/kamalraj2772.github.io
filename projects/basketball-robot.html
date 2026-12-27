@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basketball robot | Kamal Raj M</title>
+<meta name="description" content="Sees the hoop, turns to face it and shoots, all on its own. An autonomous basketball shooter. Stereo vision finds the hoop and works out range and angle.">
+<meta name="author" content="Kamal Raj M">
+<meta name="theme-color" content="#08182b">
+<link rel="canonical" href="https://kamalraj2772.github.io/projects/basketball-robot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Basketball robot | Kamal Raj M">
+<meta property="og:description" content="Sees the hoop, turns to face it and shoots, all on its own. An autonomous basketball shooter. Stereo vision finds the hoop and works out range and angle.">
+<meta property="og:url" content="https://kamalraj2772.github.io/projects/basketball-robot.html">
+<meta property="og:image" content="https://kamalraj2772.github.io/assets/photos/robocon-robots.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css?v=512217a1">
+<script>(()=>{let v,p;addEventListener('pagereveal',e=>{v=e.viewTransition;p=v&&v.finished.then(()=>{v=null})});addEventListener('pointerdown',()=>{if(v)v.skipTransition();else p=null},true);addEventListener('click',e=>{if(p&&e.target===document.documentElement)p.then(()=>document.elementFromPoint(e.clientX,e.clientY)?.closest('a,button')?.click())},true)})()</script>
+<link rel="expect" href="#contact" blocking="render">
+<noscript><style>.hud,.tip{display:none}.live canvas,.hero canvas{opacity:1;background:url(../assets/img/scan.webp) center/cover}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Kamal Raj M</a>
+  <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="cv" href="../assets/Kamal-Raj-M-Resume.pdf" download>Resume</a>
+</header>
+<main id="main">
+<div class="wrap case"><p class="crumb"><a href="../index.html#projects"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>All projects</a></p>
+<h1>See the hoop, turn, shoot</h1>
+<div class="open"><p class="intro">An autonomous basketball shooter. Stereo vision finds the hoop and works out range and angle. Embedded controllers then line up the robot and launch the ball.</p><dl class="facts"><div><dt>Role</dt><dd>Embedded Member, QBOTIX</dd></div><div><dt>When</dt><dd>Oct 2024 to Jul 2025</dd></div><div><dt>For</dt><dd>ABU Robocon, DD Robocon 2025 National Qualifier</dd></div></dl></div><p class="acts"><a class="btn" href="https://github.com/kamalraj2772/micro-ROS">View code on GitHub <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p><p class="gh" data-repo="micro-ROS">On GitHub: 2 stars, last updated May 2025</p></div><div class="wrap leadw" style="view-transition-name:m-basketball-robot"><div class="gal pair"><figure style="--r:0.851"><button type="button" class="zoom" aria-label="Enlarge: The two QBOTIX robots for Robocon 2025"><img src="../assets/photos/robocon-robots.webp" width="1200" height="1410" alt="The two QBOTIX robots for Robocon 2025"></button><figcaption>The two QBOTIX robots for Robocon 2025</figcaption></figure><figure style="--r:0.794"><button type="button" class="zoom" aria-label="Enlarge: Showing the robot at a college robotics workshop"><img src="../assets/photos/robocon-workshop.webp" width="1300" height="1637" alt="Showing the robot at a college robotics workshop"></button><figcaption>Showing the robot at a college robotics workshop</figcaption></figure></div></div><div class="wrap case"><dl class="nums"><div><dt>repeatable launch distance</dt><dd>±5 cm</dd></div><div><dt>aiming accuracy</dt><dd>±1.5°</dd></div><div><dt>camera to actuator</dt><dd>&lt;100 ms</dd></div></dl><section class="sec"><h2>The problem</h2><div><p>A shot misses if the angle is off by a few degrees or the flywheels are slightly slow. Vision runs on one computer and motors on another, so the link between them has to be fast and predictable.</p></div></section><section class="sec"><h2>What I built</h2><div><ul><li>A Jetson Orin Nano detects the hoop with YOLOv8 on ZED2i stereo images and publishes angle and velocity.</li><li>micro-ROS carries both values to ESP32 boards over a 921,600 baud serial link.</li><li>PID control turns the robot and holds it within ±1.5°.</li><li>Two BLDC flywheels hold within ±2% of target speed, and a servo gate releases the ball to within ±10 ms.</li></ul></div></section><section class="sec wide"><h2>How it works</h2><ol class="flow" style="--n:5"><li><b>ZED2i stereo</b><span>Image and depth</span></li><li><b>Jetson Orin Nano</b><span>YOLOv8 finds the hoop</span></li><li><b>micro-ROS</b><span>Angle and velocity</span></li><li><b>ESP32</b><span>PID turns the robot</span></li><li><b>Flywheels</b><span>Launch</span></li></ol></section><section class="sec"><h2>Built with</h2><ul class="tags"><li>ROS 2</li><li>micro-ROS</li><li>YOLOv8</li><li>ZED2i</li><li>Jetson Orin Nano</li><li>ESP32</li><li>PID</li><li>BLDC motors</li></ul></section><section class="sec wide"><h2>Photos</h2><div class="gal"><figure style="--r:2.059"><button type="button" class="zoom" aria-label="Enlarge: Team QBOTIX and both robots at DD Robocon 2025"><img src="../assets/photos/robocon-team.webp" width="1800" height="874" alt="Team QBOTIX and both robots at DD Robocon 2025" loading=lazy></button><figcaption>Team QBOTIX and both robots at DD Robocon 2025</figcaption></figure></div></section><a class="next" href="signsense.html"><span>Next project</span><strong>SignSense</strong><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Let's build something that moves</h2>
+    <p class="mail"><a href="mailto:kamalraj.kct@gmail.com">kamalraj.kct@gmail.com</a></p>
+    <ul><li><button type="button" data-copy="kamalraj.kct@gmail.com">Copy email</button></li><li><a href="tel:+919566739360">+91 95667 39360</a></li><li><a href="https://www.linkedin.com/in/kamal-raj-m">LinkedIn <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://github.com/kamalraj2772">GitHub <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="../assets/Kamal-Raj-M-Resume.pdf" download>Resume (PDF)</a></li></ul>
+    <p class="end">Kamal Raj M, Coimbatore, India. B.E. Electrical and Electronics Engineering, graduating May 2027.</p>
+  </div>
+<script>if(location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigate')document.getElementById(location.hash.slice(1))?.scrollIntoView()</script></footer>
+
+<script src="../js/main.js?v=2c6ad687"></script>
+</body>
+</html>

@@ -4,278 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamal Raj M | Robotics software engineer</title>
-<meta name="description" content="Kamal Raj M builds navigation, perception, control software and firmware for rovers and AGVs with ROS 2, Nav2, Isaac Sim and embedded controllers.">
+<meta name="description" content="Kamal Raj M builds autonomous rovers and guided vehicles with ROS 2, Nav2, computer vision and embedded firmware. See his experience, projects and results.">
 <meta name="author" content="Kamal Raj M">
-<meta name="theme-color" content="#35103a">
+<meta name="theme-color" content="#08182b">
 <link rel="canonical" href="https://kamalraj2772.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kamal Raj M | Robotics software engineer">
-<meta property="og:description" content="Navigation, perception and control software for rovers and AGVs. Watch a real GPS-free mission replay.">
+<meta property="og:description" content="Kamal Raj M builds autonomous rovers and guided vehicles with ROS 2, Nav2, computer vision and embedded firmware. See his experience, projects and results.">
 <meta property="og:url" content="https://kamalraj2772.github.io/">
-<meta property="og:image" content="https://kamalraj2772.github.io/assets/img/share.png">
+<meta property="og:image" content="https://kamalraj2772.github.io/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/barlowcondensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=512217a1">
+<script>(()=>{let v,p;addEventListener('pagereveal',e=>{v=e.viewTransition;p=v&&v.finished.then(()=>{v=null})});addEventListener('pointerdown',()=>{if(v)v.skipTransition();else p=null},true);addEventListener('click',e=>{if(p&&e.target===document.documentElement)p.then(()=>document.elementFromPoint(e.clientX,e.clientY)?.closest('a,button')?.click())},true)})()</script>
+<link rel="expect" href="#contact" blocking="render">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kamal Raj M", "jobTitle": "Robotics Software Engineer", "url": "https://kamalraj2772.github.io/", "image": "https://kamalraj2772.github.io/assets/photos/portrait.webp", "alumniOf": "Kumaraguru College of Technology", "sameAs": ["https://github.com/kamalraj2772", "https://www.linkedin.com/in/kamal-raj-m"], "knowsAbout": ["ROS 2", "Nav2", "Robotics", "Embedded systems", "Computer vision"]}</script>
+<noscript><style>.hud,.tip{display:none}.live canvas,.hero canvas{opacity:1;background:url(assets/img/scan.webp) center/cover}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="name" href="#home">Kamal Raj M</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#code">Code</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <nav aria-label="Main"><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <a class="cv" href="assets/Kamal-Raj-M-Resume.pdf" download>Resume</a>
 </header>
-
-<main>
+<main id="main">
 <section class="hero" id="home">
-  <img class="me" src="assets/photos/portrait.webp" width="420" height="515" alt="Kamal Raj M in a QBOTIX team shirt">
-  <div class="intro">
+  <canvas id="scan" role="img" aria-label="Live 3D scan of a rover driving across hilly ground toward a tunnel"></canvas>
+  <div class="hero-in">
+    <div class="who"><img src="assets/photos/portrait.webp" width="420" height="515" alt="Kamal Raj M"><p>Robotics software engineer<br>Coimbatore, India</p></div>
     <h1>Kamal Raj M</h1>
-    <p class="lead">Robotics software engineer. I build the navigation, perception and control software that lets rovers and AGVs drive themselves.</p>
-    <p class="actions">
-      <a class="btn" href="#work">See the work</a>
-      <a class="btn line" href="assets/Kamal-Raj-M-Resume.pdf" download>Download resume</a>
-      <a class="btn line" href="https://github.com/kamalraj2772">GitHub</a>
-    </p>
+    <p class="lead">I build rovers and guided vehicles that find their own way, from the route planner down to the motor firmware.</p>
+    <p class="acts"><a class="btn" href="#projects">See my projects</a><a class="btn line" href="assets/Kamal-Raj-M-Resume.pdf" download>Download resume</a></p>
   </div>
-
-  <svg id="map" role="img" aria-label="Top-down map of a rover driving 187 metres from its start on the left, through a tunnel in a wall, around a mound, to its goal on the right."></svg>
-
-  <div class="replay">
-    <dl class="read">
-      <div><dt>To goal</dt><dd id="r-goal">119.4 m</dd></div>
-      <div><dt>Position error</dt><dd id="r-err">0.00 m</dd></div>
-      <div><dt>Driven</dt><dd id="r-dist">0 m</dd></div>
-      <div><dt>Mission time</dt><dd id="r-time">0:00</dd></div>
-    </dl>
-    <div class="ctl">
-      <button id="play" type="button">Pause</button>
-      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Mission position">
-    </div>
-    <p class="cap">Replay of a logged Isaac Sim mission by Team QSLAM, which I lead. The rover has no GPS: the dashed line is where it <em>believed</em> it was, the solid line is where it really was.</p>
-  </div>
+  <dl class="facts4"><div><dt>International Rover Challenge 2026, our first year</dt><dd>13th of 45</dd></div><div><dt>people led as Team Lead</dt><dd>35+</dd></div><div><dt>driven in simulation with no GPS</dt><dd>187 m</dd></div><div><dt>from camera to motor on our Robocon robot</dt><dd>&lt;100 ms</dd></div></dl>
+  <p class="tip">Behind this text: my team's QSLAM rover replaying a logged mission. Drag to look around.</p>
 </section>
 
-<section class="band work" id="work">
-  <h2>Selected work</h2>
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="exp"><ol><li><a class="role" href="experience/iqube.html" data-i="0"><span class="thumb"><img src="assets/img/iqube.svg" width="1200" height="750" alt="" loading=lazy></span><span class="when">2023 to 2026</span><span class="what"><strong>Robotics Engineer</strong><em>iQube Innovation Centre</em><span>Autonomous vehicles, a spray-coating robot arm, and the firmware under both.</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a class="role" href="experience/qbotix-rover-lead.html" data-i="1"><span class="thumb"><img src="assets/photos/rover-team.webp" width="1600" height="565" alt="" loading=lazy></span><span class="when">2025 to 2026</span><span class="what"><strong>Team Lead</strong><em>QBOTIX Rover</em><span>Led 35+ people to 13th of 45 teams in our first International Rover Challenge.</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a class="role" href="experience/qslam-lead.html" data-i="2"><span class="thumb"><img src="assets/img/qslam-trees.webp" width="1800" height="1012" alt="" loading=lazy></span><span class="when">2026</span><span class="what"><strong>Team Lead</strong><em>Team QSLAM</em><span>Leading a Smart India Hackathon entry on navigation without GPS.</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li><li><a class="role" href="experience/robocon.html" data-i="3"><span class="thumb"><img src="assets/photos/robocon-team.webp" width="1800" height="874" alt="" loading=lazy></span><span class="when">2024 to 2025</span><span class="what"><strong>Embedded Member</strong><em>QBOTIX Robocon</em><span>Control systems for two basketball robots that qualified for the nationals.</span></span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li></ol><div class="stage" aria-hidden="true"><div class="shot on"><img src="assets/img/iqube.svg" width="1200" height="750" alt="Diagram of a guided vehicle planning a path around obstacles" loading=lazy></div><div class="shot"><img src="assets/photos/stage-rover-team.webp" width="655" height="812" alt="The QBOTIX team in orange shirts around their rover" loading=lazy></div><div class="shot"><img src="assets/img/qslam-trees.webp" width="1800" height="1012" alt="The QSLAM rover beside a grove of trees in simulation" loading=lazy></div><div class="shot"><img src="assets/photos/stage-robocon-team.webp" width="1026" height="1273" alt="The QBOTIX team in purple shirts under the Robocon 2025 arch" loading=lazy></div></div></div>
+</div></section>
 
-  <article class="case">
-    <div class="txt">
-      <h3>QSLAM: driving to a coordinate without GPS</h3>
-      <p class="meta">Smart India Hackathon 2026, problem SIH26126. Team Lead, Team QSLAM.</p>
-      <p>An operator types a map coordinate. The rover gets there across slopes, through a tunnel, and around logs, drums, boulders and walking people, with no satellite positioning anywhere in the system.</p>
-      <ul>
-        <li>One GeoTIFF elevation file generates both the simulated terrain and the planner's map, so the two can't disagree.</li>
-        <li>Smac A* plans the route, MPPI drives it, and an EKF fuses body velocity with IMU heading.</li>
-        <li>Wheel odometry was tried first and drifted 10 to 70 m on slopes. That measurement is why the design moved to visual-inertial-grade velocity.</li>
-      </ul>
-      <p class="links"><a href="https://github.com/kamalraj2772/SIH-26126">Code on GitHub</a> <a href="https://github.com/kamalraj2772/SIH-26126/blob/main/SIH26126_QSLAM_Detailed_System_Description.pdf">System description (PDF, 30 pages)</a></p>
-    </div>
-    <div class="pics">
-      <figure><img src="assets/img/qslam-side.webp" width="1400" height="561" alt="Four-wheel rover on grassy slopes beside trees, with an earth wall and tunnel opening in the distance"><figcaption>The rover in Isaac Sim, with the tunnel it has to find in the distance</figcaption></figure>
-      <figure><img src="assets/img/qslam-rviz.webp" width="1200" height="638" loading="lazy" alt="RViz view of the rover's costmap with walls in purple and the planned route as a thin blue line"><figcaption>What the rover sees: costmap and planned route in RViz</figcaption></figure>
-    </div>
-    <dl class="nums">
-      <div><dt>End-of-mission position error, across four measured runs in simulation</dt><dd>0.73 to 1.42 m</dd></div>
-      <div><dt>Distance driven in the longest run</dt><dd>295 m</dd></div>
-      <div><dt>GPS readings used</dt><dd>0</dd></div>
-    </dl>
-  </article>
-
-  <article class="case">
-    <div class="txt">
-      <h3>QBOTIX Rover: a debut team's autonomous rover</h3>
-      <p class="meta">International Rover Challenge 2026. Team Lead, Aug 2025 to Feb 2026.</p>
-      <p>I led a 35+ person team building a six-wheel skid-steer rover that finds target cones outdoors and drives to them on its own.</p>
-      <ul>
-        <li>YOLOv8 finds the cone, the ZED2i depth camera places it in 3D, and Nav2 sends the rover to a point 0.5 m short of it.</li>
-        <li>MPPI scores 2,000 candidate trajectories per control step to steer around obstacles.</li>
-        <li>A Teensy 4.1 on micro-ROS drives all six wheels, linked to the Jetson over serial.</li>
-      </ul>
-      <p class="links"><a href="https://github.com/kamalraj2772/QBOTIX-Rover">Rover stack</a> <a href="https://github.com/kamalraj2772/QBOTIX-Rover-Cone-Autonomoy">Cone autonomy</a></p>
-      <ol class="flow" aria-label="How the rover gets from camera image to wheel motion">
-        <li><b>ZED2i camera</b><span>Colour, depth, visual odometry</span></li>
-        <li><b>YOLOv8</b><span>Finds the cone in the image</span></li>
-        <li><b>Target publisher</b><span>Turns it into a map goal</span></li>
-        <li><b>Nav2 with MPPI</b><span>Plans and avoids obstacles</span></li>
-        <li><b>Teensy 4.1</b><span>Drives six wheels</span></li>
-      </ol>
-    </div>
-    <div class="pics">
-      <figure><img src="assets/photos/rover-arm.webp" width="1300" height="1406" loading="lazy" alt="QBOTIX rover with orange wheels, a robotic arm and a tall antenna mast"><figcaption>The rover with its robotic arm and antenna mast</figcaption></figure>
-    </div>
-    <div class="strip">
-      <figure style="--r:1.53"><img src="assets/photos/rover-field.webp" width="1200" height="782" loading="lazy" alt="The six-wheel rover with its arm extended, parked on grass"><figcaption>Six-wheel suspension, with the arm extended</figcaption></figure>
-      <figure style="--r:2.83"><img src="assets/photos/rover-team.webp" width="1600" height="565" loading="lazy" alt="The QBOTIX team in orange shirts gathered around the rover between two team banners"><figcaption>Team QBOTIX with the rover</figcaption></figure>
-    </div>
-    <dl class="nums">
-      <div><dt>All India Rank, out of 45 teams, in our first year</dt><dd>13</dd></div>
-      <div><dt>Object detection accuracy</dt><dd>~95%</dd></div>
-      <div><dt>System latency</dt><dd>&lt;120 ms</dd></div>
-    </dl>
-  </article>
-
-  <article class="case">
-    <div class="txt">
-      <h3>Omni-AGV: moving loads sideways through a paper mill</h3>
-      <p class="meta">ROS 2 Jazzy, Gazebo Harmonic, Nav2. September 2026.</p>
-      <p>A three-wheel omnidirectional vehicle for carrying payloads between fixed points. It can slide in any direction without turning, which suits narrow mill aisles.</p>
-      <ul>
-        <li>Built from the real chassis CAD: wheel radius, wheel offset and outer radius are all measured from the STEP model.</li>
-        <li>SLAM Toolbox maps the hall, A* routes around fixed crates, and MPPI in omni mode reacts to people walking through.</li>
-        <li>The local map forgets old obstacle positions at once, so the vehicle doesn't dodge people who have already moved on.</li>
-      </ul>
-      <p class="links"><a href="https://github.com/kamalraj2772/Omni-AGV">Code on GitHub</a> <a href="https://github.com/kamalraj2772/Omni-AGV/blob/main/src/omni_agv/README.md">How it works</a></p>
-    </div>
-    <div class="pics">
-      <figure><video src="assets/video/omni-agv.mp4" poster="assets/img/omni-agv-poster.webp" width="862" height="720" muted loop playsinline controls preload="none" aria-label="Top-down simulation of a small three-wheel vehicle driving between crates and walking people"></video><figcaption>Gazebo simulation at 4x speed. The AGV is the small three-armed vehicle.</figcaption></figure>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="txt">
-      <h3>Basketball robot: see the hoop, turn, shoot</h3>
-      <p class="meta">ABU Robocon with QBOTIX. Oct 2024 to Jul 2025.</p>
-      <p>An autonomous shooting robot. Stereo vision finds the hoop and works out range and angle, then embedded controllers line up the robot and launch the ball.</p>
-      <ul>
-        <li>A Jetson Orin Nano runs YOLOv8 hoop detection on ZED2i stereo images.</li>
-        <li>Angle and velocity travel over micro-ROS to ESP32 boards.</li>
-        <li>PID yaw control aims the robot and a PWM-driven mechanism shoots.</li>
-      </ul>
-      <p class="links"><a href="https://github.com/kamalraj2772/micro-ROS">micro-ROS integration notes</a></p>
-      <ol class="flow" aria-label="How the robot gets from camera image to shot">
-        <li><b>ZED2i stereo</b><span>Image and depth of the hoop</span></li>
-        <li><b>Jetson Orin Nano</b><span>YOLOv8, angle and velocity</span></li>
-        <li><b>micro-ROS</b><span>Carries both values to the ESP32</span></li>
-        <li><b>ESP32</b><span>PID yaw, PWM launch</span></li>
-      </ol>
-    </div>
-    <div class="pics">
-      <figure><img src="assets/photos/robocon-robots.webp" width="1200" height="1410" loading="lazy" alt="Two QBOTIX basketball robots on display stands, each holding a basketball"><figcaption>The two QBOTIX robots for Robocon 2025</figcaption></figure>
-    </div>
-    <div class="strip">
-      <figure style="--r:1"><img src="assets/photos/robocon-team.webp" width="1800" height="874" loading="lazy" alt="The QBOTIX team in purple shirts with both robots under the Robocon 2025 arch"><figcaption>Team QBOTIX and both robots at DD Robocon 2025</figcaption></figure>
-    </div>
-    <dl class="nums">
-      <div><dt>DD Robocon 2025</dt><dd>National Qualifier</dd></div>
-      <div><dt>From camera to actuator</dt><dd>&lt;100 ms</dd></div>
-    </dl>
-  </article>
-
-  <h3 class="sub">Computer vision and voice projects</h3>
-  <div class="small">
-    <article>
-      <h4><a href="https://github.com/kamalraj2772/SignSense">SignSense</a></h4>
-      <p>Reads American Sign Language letters from a webcam, builds sentences and speaks them. ResNet18, MediaPipe and OpenCV, with smoothing to steady the predictions.</p>
-      <p class="fact">~90 to 95% accuracy, under 100 ms</p>
-    </article>
-    <article>
-      <h4><a href="https://github.com/kamalraj2772/Homies-Intruder">Homies Intruder</a></h4>
-      <p>A security camera for shared rooms. It recognises the people who live there and sends a photo to Telegram when it sees anyone else.</p>
-      <p class="fact">Alert in about 1 to 2 seconds</p>
-    </article>
-    <article>
-      <h4><a href="https://github.com/kamalraj2772/Voice-Runner">Voice-Runner</a></h4>
-      <p>Offline voice control in several languages. Whisper transcribes the command, spaCy parses it, and a microcontroller carries it out over serial.</p>
-      <p class="fact">~90% command accuracy, no cloud</p>
-    </article>
+<section class="band edu" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu-g">
+    <div class="uni"><p class="when">2023 to May 2027</p><h3>B.E. Electrical and Electronics Engineering</h3><p>Kumaraguru College of Technology, Coimbatore</p><p class="mark">8.11 <span>CGPA</span></p></div>
+    <div class="sch"><p class="when">2023</p><h3>Higher Secondary (HSE)</h3><p>Oxford Matriculation Higher Secondary School, Sivaganga</p><p class="mark">88.85%</p></div>
+    <div class="sch"><p class="when">2021</p><h3>Secondary (SSLC)</h3><p>Oxford Matriculation Higher Secondary School, Sivaganga</p><p class="mark">100%</p></div>
   </div>
-</section>
+</div></section>
 
-<section class="band fw" id="firmware">
-  <h2>Firmware and real-time control</h2>
-  <div class="grid">
-    <article>
-      <h3>Spray-coating cobot</h3>
-      <p class="big">±5 ms</p>
-      <p class="what">spray valve timing against arm motion</p>
-      <p>Motion and spray controller for a 6-DOF cobot at iQube. It streams trajectory points at 125 Hz and holds air pressure within ±0.1 bar for an even coat.</p>
-    </article>
-    <article>
-      <h3>AGV drive</h3>
-      <p class="big">1 kHz</p>
-      <p class="what">closed-loop motor control</p>
-      <p>Low-level firmware for iQube's guided vehicle, with 100 Hz encoder odometry and a CAN-to-ROS 2 bridge that takes under 15 ms from command to motion.</p>
-    </article>
-    <article>
-      <h3>Robocon shooter</h3>
-      <p class="big">±5 cm</p>
-      <p class="what">repeatable launch distance</p>
-      <p>Two BLDC flywheels held within ±2% of target speed, PID yaw aligned to ±1.5°, and a servo feeder timed to ±10 ms.</p>
-    </article>
-    <article>
-      <h3>Rover drive</h3>
-      <p class="big">20 kHz</p>
-      <p class="what">12-bit PWM on six motors</p>
-      <p>Teensy 4.1 firmware that turns velocity commands into skid-steer wheel speeds and stops every motor if commands pause for 500 ms.</p>
-    </article>
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="work"><a class="card wide c-qslam" href="projects/qslam.html">
+  <div class="media" style="view-transition-name:m-qslam"><img src="assets/img/qslam-map.webp" width="1600" height="744" alt="Map of the logged mission: the route from start, through the tunnel in the earth wall, to the goal" loading=lazy></div>
+  <div class="say"><div><h3>QSLAM</h3><p>A rover that drives to a map coordinate with no GPS, through a tunnel and around people.</p></div><p class="stat"><b>0.17 m</b> from the goal after 187 m</p><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+</a><a class="card tall c-qbotix-rover" href="projects/qbotix-rover.html">
+  <div class="media" style="view-transition-name:m-qbotix-rover"><img src="assets/photos/rover-arm.webp" width="1300" height="1406" alt="QBOTIX rover with orange wheels, robotic arm and antenna mast" loading=lazy></div>
+  <div class="say"><div><h3>QBOTIX Rover</h3><p>A six-wheel rover that finds cones outdoors and drives to them on its own.</p></div><p class="stat"><b>13th of 45</b> in our first year at IRC</p><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+</a><a class="card tall c-omni-agv" href="projects/omni-agv.html">
+  <div class="media" style="view-transition-name:m-omni-agv"><video src="assets/video/omni-agv-people.mp4" poster="assets/img/omni-agv-people-poster.webp" width="1120" height="630" muted loop playsinline preload="none" data-auto aria-label="Simulated AGV driving between crates and people in a warehouse"></video></div>
+  <div class="say"><div><h3>Omni-AGV</h3><p>A three-wheel vehicle that slides in any direction to carry loads through a paper mill.</p></div><p class="stat"><b>3 axes</b> of motion, without turning</p><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+</a><a class="card tall c-basketball-robot" href="projects/basketball-robot.html">
+  <div class="media" style="view-transition-name:m-basketball-robot"><img src="assets/photos/robocon-robots.webp" width="1200" height="1410" alt="Two QBOTIX basketball robots on display stands" loading=lazy></div>
+  <div class="say"><div><h3>Basketball robot</h3><p>Sees the hoop, turns to face it and shoots, all on its own.</p></div><p class="stat"><b>&lt;100 ms</b> from camera to motor</p><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+</a><a class="card small c-signsense" href="projects/signsense.html">
+  <div class="media" style="view-transition-name:m-signsense"><img src="assets/img/signsense.svg" width="1200" height="750" alt="Illustration of hand landmarks forming the letter L" loading=lazy></div>
+  <div class="say"><div><h3>SignSense</h3><p>Reads sign language letters from a webcam and speaks the sentence.</p></div><p class="stat"><b>90 to 95%</b> accuracy</p><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+</a><a class="card small c-homies-intruder" href="projects/homies-intruder.html">
+  <div class="media" style="view-transition-name:m-homies-intruder"><img src="assets/img/homies.svg" width="1200" height="750" alt="Illustration of a camera recognising a roommate and flagging an unknown person" loading=lazy></div>
+  <div class="say"><div><h3>Homies Intruder</h3><p>Knows your roommates. Messages you a photo of anyone else.</p></div><p class="stat"><b>1 to 2 s</b> to your phone</p><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+</a><a class="card small c-voice-runner" href="projects/voice-runner.html">
+  <div class="media" style="view-transition-name:m-voice-runner"><img src="assets/img/voice.svg" width="1200" height="750" alt="Illustration of a sound wave turning a dial to 45 degrees" loading=lazy></div>
+  <div class="say"><div><h3>Voice-Runner</h3><p>Speak in any of several languages and a motor obeys, with no internet.</p></div><p class="stat"><b>Offline</b> no cloud needed</p><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>
+</a></div>
+</div></section>
+
+<section class="band sk" id="skills"><div class="wrap">
+  <h2>Skills, and where I used them</h2>
+  <div class="sk-g"><svg class="wires" aria-hidden="true"></svg><div class="groups"><div class="grp"><h3>Autonomy</h3><div><button type="button" data-use="qslam qbotix-rover omni-agv basketball-robot iqube" aria-pressed="false">ROS 2</button><button type="button" data-use="qslam qbotix-rover omni-agv iqube" aria-pressed="false">Nav2</button><button type="button" data-use="qslam qbotix-rover omni-agv" aria-pressed="false">MPPI control</button><button type="button" data-use="qslam omni-agv iqube" aria-pressed="false">Path planning</button><button type="button" data-use="omni-agv iqube" aria-pressed="false">SLAM</button><button type="button" data-use="qslam" aria-pressed="false">Sensor fusion</button></div></div><div class="grp"><h3>Perception</h3><div><button type="button" data-use="qbotix-rover basketball-robot" aria-pressed="false">YOLOv8</button><button type="button" data-use="qbotix-rover basketball-robot" aria-pressed="false">Stereo depth</button><button type="button" data-use="qslam omni-agv iqube" aria-pressed="false">LiDAR</button><button type="button" data-use="signsense homies-intruder" aria-pressed="false">OpenCV</button><button type="button" data-use="signsense qbotix-rover" aria-pressed="false">PyTorch</button><button type="button" data-use="iqube" aria-pressed="false">Isaac ROS</button></div></div><div class="grp"><h3>Embedded</h3><div><button type="button" data-use="qbotix-rover basketball-robot iqube" aria-pressed="false">Embedded C</button><button type="button" data-use="qbotix-rover basketball-robot" aria-pressed="false">micro-ROS</button><button type="button" data-use="basketball-robot" aria-pressed="false">ESP32</button><button type="button" data-use="qbotix-rover voice-runner" aria-pressed="false">Teensy 4.1</button><button type="button" data-use="iqube basketball-robot qbotix-rover" aria-pressed="false">Motor control</button><button type="button" data-use="iqube" aria-pressed="false">CAN bus</button></div></div><div class="grp"><h3>Simulation and compute</h3><div><button type="button" data-use="qslam" aria-pressed="false">Isaac Sim</button><button type="button" data-use="omni-agv qslam" aria-pressed="false">Gazebo</button><button type="button" data-use="qslam" aria-pressed="false">MuJoCo</button><button type="button" data-use="qbotix-rover basketball-robot" aria-pressed="false">NVIDIA Jetson</button><button type="button" data-use="voice-runner signsense" aria-pressed="false">Speech and language</button></div></div><p class="also">Also in my toolkit: Python, C++, MATLAB, Docker, Git and Isaac Lab.</p></div>
+  <div class="proof"><p id="proof-say" aria-live="polite">Pick a skill to see the work behind it.</p><div class="tiles"><a href="projects/qslam.html" data-slug="qslam"><img src="assets/img/qslam-map.webp" width="1600" height="744" alt="" loading=lazy><span>QSLAM</span></a><a href="projects/qbotix-rover.html" data-slug="qbotix-rover"><img src="assets/photos/rover-arm.webp" width="1300" height="1406" alt="" loading=lazy><span>QBOTIX Rover</span></a><a href="projects/omni-agv.html" data-slug="omni-agv"><img src="assets/img/omni-agv-people-poster.webp" width="1120" height="630" alt="" loading=lazy><span>Omni-AGV</span></a><a href="projects/basketball-robot.html" data-slug="basketball-robot"><img src="assets/photos/robocon-robots.webp" width="1200" height="1410" alt="" loading=lazy><span>Basketball robot</span></a><a href="projects/signsense.html" data-slug="signsense"><img src="assets/img/signsense.svg" width="1200" height="750" alt="" loading=lazy><span>SignSense</span></a><a href="projects/homies-intruder.html" data-slug="homies-intruder"><img src="assets/img/homies.svg" width="1200" height="750" alt="" loading=lazy><span>Homies Intruder</span></a><a href="projects/voice-runner.html" data-slug="voice-runner"><img src="assets/img/voice.svg" width="1200" height="750" alt="" loading=lazy><span>Voice-Runner</span></a><a href="experience/iqube.html" data-slug="iqube"><img src="assets/img/iqube.svg" width="1200" height="750" alt="" loading=lazy><span>iQube robots</span></a></div></div></div>
+</div></section>
+
+<section class="band" id="awards"><div class="wrap">
+  <h2>Awards and recognition</h2>
+  <div class="aw">
+    <figure class="big"><img src="assets/photos/award.webp" width="1200" height="797" alt="Kamal Raj M receiving a framed award on stage, with S N Bose Award on the screen" loading=lazy><figcaption><b>S N Bose Award</b> for Leadership and Technical Excellence, KCT Achievers Award</figcaption></figure>
+    <figure><img src="assets/photos/certificate.webp" width="1000" height="1382" alt="Kamal Raj M holding a Certificate of Recognition" loading=lazy><figcaption><b>Certificate of Recognition</b> for winning prizes in national and international competitions, 2025-26</figcaption></figure>
+    <figure><img src="assets/photos/roscon.webp" width="1000" height="884" alt="Four people behind large ROSCon IN letters" loading=lazy><figcaption><b>ROSCon India 2026</b>, Bengaluru, with the robotics community</figcaption></figure>
   </div>
-</section>
-
-<section class="band exp" id="experience">
-  <h2>Experience and education</h2>
-  <div class="cols">
-    <ol class="time">
-      <li><span>2023 to 2026</span><div><h3>Robotics Engineer, iQube Innovation Centre</h3><p>Built an Autonomous Guided Vehicle on Nav2 with the Smac Planner, DWB Controller and Collision Monitor over a 2.5D map. Built Isaac ROS autonomy with SLAM, A* and LiDAR perception. Wrote firmware for the AGV and a 6-DOF spray cobot.</p></div></li>
-      <li><span>2026</span><div><h3>Team Lead, Team QSLAM</h3><p>Leading the team's Smart India Hackathon 2026 entry on GPS-denied navigation for ground vehicles.</p></div></li>
-      <li><span>2025 to 2026</span><div><h3>Team Lead, QBOTIX Rover</h3><p>Ran the team, system design and competition strategy for its first International Rover Challenge.</p></div></li>
-      <li><span>2024 to 2025</span><div><h3>Embedded Member, QBOTIX Robocon</h3><p>Developed robot control systems for ABU Robocon, then tested, debugged and ran them on the competition field.</p></div></li>
-      <li><span>2023 to May 2027</span><div><h3>B.E. Electrical and Electronics Engineering</h3><p>Kumaraguru College of Technology, Coimbatore. CGPA 8.11.</p></div></li>
-    </ol>
-    <aside>
-      <h3>Awards</h3>
-      <ul>
-        <li><b>S N Bose Award</b> for Leadership and Technical Excellence, KCT Achievers Award</li>
-        <li><b>Certificate of Recognition</b> for excellence in academic and co-curricular pursuits</li>
-      </ul>
-      <h3>Languages</h3>
-      <p>Tamil (native), English (proficient), French and Hindi (elementary)</p>
-    </aside>
-  </div>
-  <div class="strip">
-    <figure style="--r:1.506"><img src="assets/photos/award.webp" width="1200" height="797" loading="lazy" alt="Kamal Raj M receiving a framed award on stage, with S N Bose Award on the screen behind"><figcaption>Receiving the S N Bose Award at Kumaraguru Founder's Day</figcaption></figure>
-    <figure style="--r:1.131"><img src="assets/photos/roscon.webp" width="1000" height="884" loading="lazy" alt="Kamal Raj M and three others behind large ROSCon IN letters"><figcaption>At ROSCon India 2026, Bengaluru</figcaption></figure>
-  </div>
-</section>
-
-<section class="band skills" id="skills">
-  <h2>Skills</h2>
-  <dl>
-    <div><dt>Navigation</dt><dd>ROS 2, Nav2, MPPI, DWB, Smac Planner, A*, SLAM Toolbox, Collision Monitor, EKF sensor fusion</dd></div>
-    <div><dt>Perception</dt><dd>Isaac ROS, YOLOv8, ZED2i stereo depth, LiDAR, OpenCV, MediaPipe, PyTorch</dd></div>
-    <div><dt>Embedded and control</dt><dd>ESP32, Teensy 4.1, micro-ROS, CAN, UART, PID, PWM, BLDC motor control</dd></div>
-    <div><dt>Simulation</dt><dd>Isaac Sim, Isaac Lab, Gazebo, MuJoCo, MATLAB</dd></div>
-    <div><dt>Compute and tools</dt><dd>NVIDIA Jetson Orin Nano and AGX, Docker, Git</dd></div>
-    <div><dt>Languages</dt><dd>Python, C++, Embedded C</dd></div>
-  </dl>
-</section>
-
-<section class="band code" id="code">
-  <div class="head"><h2>On GitHub</h2><p id="gh-state">Public repositories, newest activity first.</p></div>
-  <ul id="repos"></ul>
-  <p><a class="btn" href="https://github.com/kamalraj2772?tab=repositories">All repositories</a></p>
-</section>
+  <ul class="aw-l"><li><b>All India Rank 13</b> of 45, International Rover Challenge 2026</li><li><b>National Qualifier</b>, DD Robocon 2025</li><li><b>Languages:</b> Tamil, English, basic French and Hindi</li></ul>
+</div></section>
 </main>
-
-<footer class="band contact" id="contact">
-  <h2>Contact</h2>
-  <p class="mail"><a href="mailto:kamalraj.kct@gmail.com">kamalraj.kct@gmail.com</a></p>
-  <ul>
-    <li><a href="tel:+919566739360">+91 95667 39360</a></li>
-    <li><a href="https://www.linkedin.com/in/kamal-raj-m">LinkedIn</a></li>
-    <li><a href="https://github.com/kamalraj2772">GitHub</a></li>
-    <li><a href="assets/Kamal-Raj-M-Resume.pdf" download>Resume (PDF)</a></li>
-  </ul>
-  <p class="end">Kamal Raj M, Coimbatore, India</p>
-</footer>
-
-<script src="js/mission-data.js"></script>
-<script src="js/main.js"></script>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Let's build something that moves</h2>
+    <p class="mail"><a href="mailto:kamalraj.kct@gmail.com">kamalraj.kct@gmail.com</a></p>
+    <ul><li><button type="button" data-copy="kamalraj.kct@gmail.com">Copy email</button></li><li><a href="tel:+919566739360">+91 95667 39360</a></li><li><a href="https://www.linkedin.com/in/kamal-raj-m">LinkedIn <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://github.com/kamalraj2772">GitHub <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="assets/Kamal-Raj-M-Resume.pdf" download>Resume (PDF)</a></li></ul>
+    <p class="end">Kamal Raj M, Coimbatore, India. B.E. Electrical and Electronics Engineering, graduating May 2027.</p>
+  </div>
+<script>if(location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigate')document.getElementById(location.hash.slice(1))?.scrollIntoView()</script></footer>
+<script src="js/mission-data.js?v=f3fdf0b8"></script><script src="js/gl.js?v=3600fe1d"></script><script src="js/terrain.js?v=3e7f0b10"></script>
+<script src="js/main.js?v=2c6ad687"></script>
 </body>
 </html>

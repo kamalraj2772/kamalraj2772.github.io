@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignSense | Kamal Raj M</title>
+<meta name="description" content="Reads sign language letters from a webcam and speaks the sentence.">
+<meta name="author" content="Kamal Raj M">
+<meta name="theme-color" content="#08182b">
+<link rel="canonical" href="https://kamalraj2772.github.io/projects/signsense.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SignSense | Kamal Raj M">
+<meta property="og:description" content="Reads sign language letters from a webcam and speaks the sentence.">
+<meta property="og:url" content="https://kamalraj2772.github.io/projects/signsense.html">
+<meta property="og:image" content="https://kamalraj2772.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css?v=512217a1">
+<script>(()=>{let v,p;addEventListener('pagereveal',e=>{v=e.viewTransition;p=v&&v.finished.then(()=>{v=null})});addEventListener('pointerdown',()=>{if(v)v.skipTransition();else p=null},true);addEventListener('click',e=>{if(p&&e.target===document.documentElement)p.then(()=>document.elementFromPoint(e.clientX,e.clientY)?.closest('a,button')?.click())},true)})()</script>
+<link rel="expect" href="#contact" blocking="render">
+<noscript><style>.hud,.tip{display:none}.live canvas,.hero canvas{opacity:1;background:url(../assets/img/scan.webp) center/cover}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Kamal Raj M</a>
+  <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="cv" href="../assets/Kamal-Raj-M-Resume.pdf" download>Resume</a>
+</header>
+<main id="main">
+<div class="wrap case"><p class="crumb"><a href="../index.html#projects"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>All projects</a></p>
+<h1>From hand signs to spoken words</h1>
+<div class="open"><p class="intro">SignSense watches a hand through a webcam, recognises American Sign Language letters, builds them into a sentence and reads it aloud.</p><dl class="facts"><div><dt>Role</dt><dd>Developer</dd></div><div><dt>When</dt><dd>March 2024</dd></div><div><dt>For</dt><dd>Computer vision project</dd></div></dl></div><p class="acts"><a class="btn" href="https://github.com/kamalraj2772/SignSense">View code on GitHub <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p><p class="gh" data-repo="SignSense">On GitHub: Python, 1 star, last updated May 2025</p></div><div class="wrap leadw" style="view-transition-name:m-signsense"><div class="shotlead ill"><img src="../assets/img/signsense.svg" width="1200" height="750" alt="Illustration of hand landmarks forming the letter L"></div></div><div class="wrap case"><dl class="nums"><div><dt>classification accuracy</dt><dd>90 to 95%</dd></div><div><dt>per prediction</dt><dd>&lt;100 ms</dd></div></dl><section class="sec"><h2>The problem</h2><div><p>A classifier that is right on single frames still flickers on live video. One wrong frame puts a wrong letter in the sentence.</p></div></section><section class="sec"><h2>What I built</h2><div><ul><li>MediaPipe finds the hand, so the model only looks at the part that matters.</li><li>A ResNet18 network, retrained on the ASL alphabet, names the letter.</li><li>A letter counts only above 80% confidence, after a majority vote across recent frames.</li><li>Signs for space and delete let you edit the sentence. Text-to-speech then reads it out.</li></ul></div></section><section class="sec wide"><h2>How it works</h2><ol class="flow" style="--n:5"><li><b>Webcam</b><span>Live video</span></li><li><b>MediaPipe</b><span>Finds the hand</span></li><li><b>ResNet18</b><span>Names the letter</span></li><li><b>Majority vote</b><span>Removes flicker</span></li><li><b>Speech</b><span>Reads it aloud</span></li></ol></section><section class="sec"><h2>Built with</h2><ul class="tags"><li>PyTorch</li><li>ResNet18</li><li>MediaPipe</li><li>OpenCV</li><li>gTTS</li></ul></section><a class="next" href="homies-intruder.html"><span>Next project</span><strong>Homies Intruder</strong><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Let's build something that moves</h2>
+    <p class="mail"><a href="mailto:kamalraj.kct@gmail.com">kamalraj.kct@gmail.com</a></p>
+    <ul><li><button type="button" data-copy="kamalraj.kct@gmail.com">Copy email</button></li><li><a href="tel:+919566739360">+91 95667 39360</a></li><li><a href="https://www.linkedin.com/in/kamal-raj-m">LinkedIn <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://github.com/kamalraj2772">GitHub <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="../assets/Kamal-Raj-M-Resume.pdf" download>Resume (PDF)</a></li></ul>
+    <p class="end">Kamal Raj M, Coimbatore, India. B.E. Electrical and Electronics Engineering, graduating May 2027.</p>
+  </div>
+<script>if(location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigate')document.getElementById(location.hash.slice(1))?.scrollIntoView()</script></footer>
+
+<script src="../js/main.js?v=2c6ad687"></script>
+</body>
+</html>

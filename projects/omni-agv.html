@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omni-AGV | Kamal Raj M</title>
+<meta name="description" content="A three-wheel vehicle that slides in any direction to carry loads through a paper mill. Mill aisles are narrow, and turning a loaded vehicle takes room.">
+<meta name="author" content="Kamal Raj M">
+<meta name="theme-color" content="#08182b">
+<link rel="canonical" href="https://kamalraj2772.github.io/projects/omni-agv.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Omni-AGV | Kamal Raj M">
+<meta property="og:description" content="A three-wheel vehicle that slides in any direction to carry loads through a paper mill. Mill aisles are narrow, and turning a loaded vehicle takes room.">
+<meta property="og:url" content="https://kamalraj2772.github.io/projects/omni-agv.html">
+<meta property="og:image" content="https://kamalraj2772.github.io/assets/img/omni-agv-people-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css?v=512217a1">
+<script>(()=>{let v,p;addEventListener('pagereveal',e=>{v=e.viewTransition;p=v&&v.finished.then(()=>{v=null})});addEventListener('pointerdown',()=>{if(v)v.skipTransition();else p=null},true);addEventListener('click',e=>{if(p&&e.target===document.documentElement)p.then(()=>document.elementFromPoint(e.clientX,e.clientY)?.closest('a,button')?.click())},true)})()</script>
+<link rel="expect" href="#contact" blocking="render">
+<noscript><style>.hud,.tip{display:none}.live canvas,.hero canvas{opacity:1;background:url(../assets/img/agv.webp) center/cover}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="name" href="../index.html">Kamal Raj M</a>
+  <nav aria-label="Main"><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="cv" href="../assets/Kamal-Raj-M-Resume.pdf" download>Resume</a>
+</header>
+<main id="main">
+<div class="wrap case"><p class="crumb"><a href="../index.html#projects"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>All projects</a></p>
+<h1>Moving loads sideways through a paper mill</h1>
+<div class="open"><p class="intro">Mill aisles are narrow, and turning a loaded vehicle takes room. This one has three omni wheels, so it can move forward, sideways or spin without steering. The model below is built from the real chassis CAD. Drive it and watch each wheel.</p><dl class="facts"><div><dt>Role</dt><dd>Developer</dd></div><div><dt>When</dt><dd>September 2026</dd></div><div><dt>For</dt><dd>Point-to-point payload handling for paper mills</dd></div></dl></div><p class="acts"><a class="btn" href="https://github.com/kamalraj2772/Omni-AGV">View code on GitHub <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn line" href="https://github.com/kamalraj2772/Omni-AGV/blob/main/src/omni_agv/README.md">How it works <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p><p class="gh" data-repo="Omni-AGV">On GitHub: Python, last updated September 2026</p></div><div class="wrap leadw" style="view-transition-name:m-omni-agv"><div class="live" id="cad"><canvas id="agv" role="img" aria-label="Interactive 3D model of the three-wheel vehicle chassis"></canvas>
+  <div class="hud"><dl id="wheels"><div><dt>Rear wheel</dt><dd>0.0 rad/s</dd></div><div><dt>Front right</dt><dd>0.0 rad/s</dd></div><div><dt>Front left</dt><dd>0.0 rad/s</dd></div></dl>
+  <div class="ctl"><div class="seg" role="group" aria-label="Drive the vehicle"><button type="button" data-v="0.6,0,0">Forward</button><button type="button" data-v="0,0.45,0">Sideways</button><button type="button" data-v="0,0,1">Spin</button><button type="button" data-v="0,0,0" aria-pressed="true">Stop</button></div><label>Take apart <input id="apart" type="range" min="0" max="100" value="0"></label></div></div></div>
+  <p class="cap">The frame is the vehicle's own CAD. The wheels and motors are redrawn at the sizes measured from it. Wheel speeds are calculated from the real wheel layout, at the vehicle's configured speed limits. Drag to turn it.</p></div><div class="wrap case"><dl class="nums"><div><dt>control loop</dt><dd>25 Hz</dd></div><div><dt>simulated hall</dt><dd>20 × 14 m</dd></div><div><dt>paths sampled per step</dt><dd>1,000</dd></div></dl><section class="sec"><h2>The problem</h2><div><p>Payloads have to move between fixed points in a space shared with crates and people. A normal vehicle needs room to turn. An omnidirectional one doesn't, but most navigation defaults assume a vehicle that only drives forward.</p></div></section><section class="sec"><h2>What I built</h2><div><ul><li>A robot model measured from the chassis CAD: 10.1 cm wheel radius, wheels 32.8 cm from the centre.</li><li>SLAM Toolbox maps the hall while A* routes around fixed crates.</li><li>MPPI in omni mode samples 1,000 paths, 25 times a second, including sideways ones.</li><li>The local map forgets old obstacle positions at once, so the vehicle doesn't dodge people who have already walked on.</li></ul></div></section><section class="sec"><h2>The detail that made it work</h2><div><p>Four settings decide whether an omni base can slide at all. One of them, a sideways speed limit left at zero in the velocity smoother, silently removes every sideways command. I documented all four in the repo.</p></div></section><section class="sec wide"><h2>How it works</h2><ol class="flow" style="--n:5"><li><b>LiDAR</b><span>360 beams, 10 times a second</span></li><li><b>SLAM Toolbox</b><span>Map and position</span></li><li><b>A*</b><span>Route around crates</span></li><li><b>MPPI, omni</b><span>Reacts to people</span></li><li><b>Three omni wheels</b><span>Any direction</span></li></ol></section><section class="sec"><h2>Built with</h2><ul class="tags"><li>ROS 2 Jazzy</li><li>Nav2</li><li>MPPI (omni)</li><li>A*</li><li>SLAM Toolbox</li><li>Gazebo Harmonic</li><li>LiDAR</li><li>URDF from CAD</li></ul></section><section class="sec wide"><h2>Simulation videos</h2><div class="vids"><figure><video src="../assets/video/omni-agv-people.mp4" poster="../assets/img/omni-agv-people-poster.webp" muted loop playsinline controls preload="none" data-auto aria-label="Driving among walking people, 4x speed"></video><figcaption>Driving among walking people, 4x speed</figcaption></figure><figure><video src="../assets/video/omni-agv.mp4" poster="../assets/img/omni-agv-poster.webp" muted loop playsinline controls preload="none" data-auto aria-label="The same hall from above, 4x speed"></video><figcaption>The same hall from above, 4x speed</figcaption></figure><figure><video src="../assets/video/omni-agv-crates.mp4" poster="../assets/img/omni-agv-crates-poster.webp" muted loop playsinline controls preload="none" data-auto aria-label="Steering around fixed obstacles, real time"></video><figcaption>Steering around fixed obstacles, real time</figcaption></figure></div></section><a class="next" href="basketball-robot.html"><span>Next project</span><strong>Basketball robot</strong><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Let's build something that moves</h2>
+    <p class="mail"><a href="mailto:kamalraj.kct@gmail.com">kamalraj.kct@gmail.com</a></p>
+    <ul><li><button type="button" data-copy="kamalraj.kct@gmail.com">Copy email</button></li><li><a href="tel:+919566739360">+91 95667 39360</a></li><li><a href="https://www.linkedin.com/in/kamal-raj-m">LinkedIn <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="https://github.com/kamalraj2772">GitHub <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="../assets/Kamal-Raj-M-Resume.pdf" download>Resume (PDF)</a></li></ul>
+    <p class="end">Kamal Raj M, Coimbatore, India. B.E. Electrical and Electronics Engineering, graduating May 2027.</p>
+  </div>
+<script>if(location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigate')document.getElementById(location.hash.slice(1))?.scrollIntoView()</script></footer>
+<script src="../js/gl.js?v=3600fe1d"></script><script src="../js/model.js?v=161d685d"></script>
+<script src="../js/main.js?v=2c6ad687"></script>
+</body>
+</html>
